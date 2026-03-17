@@ -1,0 +1,13 @@
+{
+  "name": "TypeScript Lint on Save",
+  "version": "1.0.0",
+  "description": "TypeScript 파일 저장 시 코딩 표준 준수 여부 확인",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["**/*.ts", "**/*.tsx"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "저장된 TypeScript 파일을 검토하세요: 1) coding-standards.md의 네이밍 컨벤션 준수 여부 확인 (변수/함수: camelCase, 컴포넌트/클래스: PascalCase, 상수: UPPER_SNAKE_CASE) 2) 사용하지 않는 import가 있으면 제거 제안 3) any 타입 사용이 있으면 구체적인 타입으로 변경 제안"
+  }
+}

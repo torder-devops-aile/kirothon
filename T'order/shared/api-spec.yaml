@@ -1,0 +1,151 @@
+# Kirothon 해커톤 - API 명세서 (OpenAPI 3.0)
+# Member C가 관리하며, 개발 시작 전 확정한다.
+# 프론트엔드는 이 스펙 기반으로 mock 개발, 백엔드는 실제 구현.
+# 대회 당일 아이디어 확정 후 paths와 schemas를 채워주세요.
+
+openapi: "3.0.3"
+info:
+  title: Kirothon API
+  description: 해커톤 프로젝트 API 명세
+  version: "0.1.0"
+
+servers:
+  - url: http://localhost:8080
+    description: 로컬 백엔드 (Docker)
+
+# === 공통 응답 형식 ===
+# 모든 API는 ApiResponse 래퍼로 응답한다.
+# {
+#   "success": true,
+#   "data": { ... },
+#   "error": "에러 메시지 (실패 시)"
+# }
+
+paths:
+  # === 여기 아래에 API 엔드포인트를 정의하세요 ===
+
+  # 예시: 아이템 CRUD
+  # /api/items:
+  #   get:
+  #     summary: 아이템 목록 조회
+  #     operationId: getItems
+  #     tags: [items]
+  #     parameters:
+  #       - name: page
+  #         in: query
+  #         schema:
+  #           type: integer
+  #           default: 1
+  #       - name: limit
+  #         in: query
+  #         schema:
+  #           type: integer
+  #           default: 20
+  #     responses:
+  #       "200":
+  #         description: 성공
+  #         content:
+  #           application/json:
+  #             schema:
+  #               allOf:
+  #                 - $ref: "#/components/schemas/ApiResponse"
+  #                 - type: object
+  #                   properties:
+  #                     data:
+  #                       type: array
+  #                       items:
+  #                         $ref: "#/components/schemas/Item"
+  #   post:
+  #     summary: 아이템 생성
+  #     operationId: createItem
+  #     tags: [items]
+  #     requestBody:
+  #       required: true
+  #       content:
+  #         application/json:
+  #           schema:
+  #             $ref: "#/components/schemas/CreateItemRequest"
+  #     responses:
+  #       "201":
+  #         description: 생성 성공
+  #         content:
+  #           application/json:
+  #             schema:
+  #               allOf:
+  #                 - $ref: "#/components/schemas/ApiResponse"
+  #                 - type: object
+  #                   properties:
+  #                     data:
+  #                       $ref: "#/components/schemas/Item"
+
+  /api/health:
+    get:
+      summary: 서버 헬스체크
+      operationId: healthCheck
+      tags: [system]
+      responses:
+        "200":
+          description: 서버 정상
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+components:
+  schemas:
+    # 공통 응답 래퍼
+    ApiResponse:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+        data:
+          description: 응답 데이터 (엔드포인트별 상이)
+        error:
+          type: string
+          description: 에러 메시지 (실패 시)
+
+    # 페이지네이션 응답
+    PaginatedResponse:
+      allOf:
+        - $ref: "#/components/schemas/ApiResponse"
+        - type: object
+          properties:
+            total:
+              type: integer
+            page:
+              type: integer
+            limit:
+              type: integer
+
+    # === 여기 아래에 도메인 스키마를 정의하세요 ===
+
+    # 예시:
+    # Item:
+    #   type: object
+    #   required: [id, name]
+    #   properties:
+    #     id:
+    #       type: string
+    #       format: uuid
+    #     name:
+    #       type: string
+    #     description:
+    #       type: string
+    #     createdAt:
+    #       type: string
+    #       format: date-time
+    #
+    # CreateItemRequest:
+    #   type: object
+    #   required: [name]
+    #   properties:
+    #     name:
+    #       type: string
+    #     description:
+    #       type: string

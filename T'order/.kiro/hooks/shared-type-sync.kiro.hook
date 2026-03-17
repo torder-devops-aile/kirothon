@@ -1,0 +1,13 @@
+{
+  "name": "Shared Types Sync Check",
+  "version": "1.0.0",
+  "description": "shared/types 파일 수정 시 api-spec.yaml과 동기화 상태를 검증",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["shared/types/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "shared/types 파일이 수정되었습니다. 다음을 확인하세요: 1) shared/api-spec.yaml과 타입 정의가 동기화 상태인지 검증 2) ApiResponse<T> 래퍼 패턴을 준수하는지 확인 3) 동기화가 깨진 경우 api-spec.yaml 업데이트를 제안"
+  }
+}

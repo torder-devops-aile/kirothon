@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "코드 검수 (저장 시)",
+  "description": "TS/TSX 파일 저장 시 코딩 표준(네이밍, any 사용, 타입 명시 등) 준수 여부를 자동 검수합니다.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.ts",
+      "**/*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "방금 저장된 파일을 코딩 표준 기준으로 빠르게 검수해주세요:\n1. any 타입 사용 여부\n2. 네이밍 컨벤션 (camelCase/PascalCase/UPPER_SNAKE_CASE/kebab-case)\n3. 함수 반환 타입 명시 여부\n4. shared/types/api.ts 타입을 올바르게 import해서 사용하는지\n\n문제가 있으면 해당 라인과 수정 방법을 간단히 알려주세요. 문제 없으면 \"✅ 이상 없음\"만 출력하세요."
+  }
+}

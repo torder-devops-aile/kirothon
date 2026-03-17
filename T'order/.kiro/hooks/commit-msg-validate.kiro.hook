@@ -1,0 +1,12 @@
+{
+  "name": "Commit Message Validator",
+  "version": "1.0.0",
+  "description": "커밋 메시지가 프로젝트 규칙을 따르는지 검증",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "커밋 메시지가 프로젝트 커밋 규칙을 따르는지 검증하세요: 1) 형식: prefix: [작업 내용] (Member X) 2) 허용 prefix: feat, fix, docs, refactor, chore 3) Member 표기가 포함되어 있는지 확인. 규칙 위반 시 올바른 형식을 안내하세요."
+  }
+}

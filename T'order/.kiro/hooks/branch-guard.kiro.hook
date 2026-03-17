@@ -1,0 +1,13 @@
+{
+  "name": "Branch Guard for Shared Files",
+  "version": "1.0.0",
+  "description": "shared/ 폴더 수정 시 master 브랜치인지 확인하여 Member C만 수정 가능하도록 경고",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["shared/**/*"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "shared/ 폴더의 파일이 수정되었습니다. 현재 브랜치가 master인지 확인하세요. master 브랜치가 아닌 경우 Member C만 shared/ 파일을 수정할 수 있음을 경고하세요."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "API 계약 동기화 확인",
+  "description": "shared/types/api.ts 또는 shared/api-spec.yaml 변경 시 두 파일의 동기화 상태를 자동으로 확인합니다.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "shared/types/api.ts",
+      "shared/api-spec.yaml"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "shared/types/api.ts 또는 shared/api-spec.yaml이 변경되었습니다.\n두 파일을 비교해서:\n1. api.ts의 인터페이스와 api-spec.yaml의 schemas가 일치하는지 확인\n2. 불일치 항목이 있으면 구체적으로 알려주세요\n3. 일치하면 \"✅ API 계약 동기화 상태 정상\"만 출력하세요"
+  }
+}
